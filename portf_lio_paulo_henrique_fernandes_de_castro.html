@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paulo Henrique Fernandes de Castro | Engenharia Elétrica — EESC-USP</title>
+  <meta name="description" content="Portfólio de Paulo Henrique Fernandes de Castro, graduando em Engenharia Elétrica na EESC-USP." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Inter e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Ícones Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuração personalizada do Tailwind com a paleta exata da camisa -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            verdão: {
+              DEFAULT: '#0B3B24',
+              hover: '#135133',
+              soft: '#F0F5F2',
+            },
+            carmesim: {
+              DEFAULT: '#D91E2A',
+              hover: '#B51620',
+              soft: '#FDF2F3',
+            },
+            gelo: '#F8F9FA',
+            hairline: '#E5E7EB'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base 100% limpa em branco puro */
+    html, body {
+      background-color: #FFFFFF;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Faixa bicolor central com transição em meio-tom (halftone) inspirada no peito da camisa */
+    .shirt-chest-band {
+      position: relative;
+      height: 44px;
+      width: 100%;
+      background-color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lado esquerdo: Verde escuro (#0B3B24) dissolvendo para o centro */
+    .shirt-chest-band::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50%;
+      height: 16px;
+      background-color: #0B3B24;
+      -webkit-mask-image:
+        repeating-linear-gradient(90deg, #000 0px, #000 3px, transparent 3px, transparent 6px),
+        linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.12) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        repeating-linear-gradient(90deg, #000 0px, #000 3px, transparent 3px, transparent 6px),
+        linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.12) 100%);
+      mask-composite: intersect;
+    }
+
+    /* Lado direito: Vermelho vibrante (#D91E2A) surgindo do centro para a direita */
+    .shirt-chest-band::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50%;
+      height: 16px;
+      background-color: #D91E2A;
+      -webkit-mask-image:
+        repeating-linear-gradient(90deg, #000 0px, #000 3px, transparent 3px, transparent 6px),
+        linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,1) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        repeating-linear-gradient(90deg, #000 0px, #000 3px, transparent 3px, transparent 6px),
+        linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.95) 55%, rgba(0,0,0,1) 100%);
+      mask-composite: intersect;
+    }
+
+    /* Animação suave de entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hover limpo nos cards */
+    .project-card {
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -14px rgba(11, 59, 36, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-verdão selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER FIXO COM AS 3 LISTRAS FINAS NO TOPO E DETALHE EM V          -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <!-- Três listras finas paralelas em verde escuro (#0B3B24) inspiradas nos ombros/mangas -->
+    <div class="w-full flex flex-col gap-[2px] pt-[2px] bg-white" aria-hidden="true">
+      <div class="h-[2px] w-full bg-verdão"></div>
+      <div class="h-[2px] w-full bg-verdão"></div>
+      <div class="h-[2px] w-full bg-verdão"></div>
+    </div>
+
+    <!-- Detalhe geométrico em V vermelho (#D91E2A) centralizado logo abaixo das listras, como a gola -->
+    <div class="w-full flex justify-center pointer-events-none" aria-hidden="true">
+      <svg width="28" height="9" viewBox="0 0 28 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0L14 9L28 0H23.2L14 5.9L4.8 0H0Z" fill="#D91E2A" />
+      </svg>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 h-14 flex items-center justify-between -mt-1">
+      <!-- Identidade / Monograma PHC -->
+      <a href="#inicio" class="inline-flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded-full border-[1.5px] border-verdão flex items-center justify-center font-display font-bold text-[11px] tracking-tighter text-verdão group-hover:bg-verdão group-hover:text-white transition-colors">
+          PHC
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-gray-900">
+          Paulo H. F. de Castro
+        </span>
+        <span class="hidden sm:inline-block h-3.5 w-px bg-hairline"></span>
+        <span class="hidden sm:inline-block text-xs font-mono text-gray-500">EESC-USP</span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#sobre" class="hover:text-verdão transition-colors">Sobre</a>
+        <a href="#projetos" class="hover:text-verdão transition-colors">Projetos</a>
+        <a href="#habilidades" class="hover:text-verdão transition-colors">Habilidades</a>
+        <a href="#contato" class="inline-flex items-center gap-1.5 text-carmesim hover:text-carmesim-hover font-semibold transition-colors">
+          <span>Contato</span>
+        </a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="mobile-menu-btn"
+        aria-label="Abrir menu de navegação"
+        class="md:hidden p-2 rounded-lg text-verdão hover:bg-verdão-soft focus:outline-none"
+      >
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-6 py-4 space-y-3">
+      <a href="#sobre" class="mobile-link block py-1.5 text-sm font-medium text-gray-700 hover:text-verdão">Sobre</a>
+      <a href="#projetos" class="mobile-link block py-1.5 text-sm font-medium text-gray-700 hover:text-verdão">Projetos</a>
+      <a href="#habilidades" class="mobile-link block py-1.5 text-sm font-medium text-gray-700 hover:text-verdão">Habilidades</a>
+      <a href="#contato" class="mobile-link block py-1.5 text-sm font-semibold text-carmesim">Contato</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SEÇÃO HERO EDITORIAL + ASSINATURA VISUAL DA FAIXA BICOLOR CENTRAL  -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="pt-36 pb-16 sm:pt-44 sm:pb-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8">
+      <div class="max-w-3xl space-y-6">
+        <!-- Badge institucional com acento em V / chevron vermelho -->
+        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-gelo border border-hairline text-xs sm:text-sm font-mono text-gray-700">
+          <svg width="10" height="7" viewBox="0 0 10 7" fill="none" aria-hidden="true">
+            <path d="M1 1L5 5.5L9 1" stroke="#D91E2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Graduando em Engenharia Elétrica</span>
+          <span class="text-gray-300">|</span>
+          <span class="font-semibold text-verdão">EESC-USP • São Carlos</span>
+        </div>
+
+        <!-- Nome Principal -->
+        <h1 class="font-display font-bold text-4xl sm:text-6xl text-gray-900 tracking-tight leading-[1.08]">
+          Paulo Henrique<br />
+          Fernandes de Castro
+        </h1>
+
+        <!-- Mini Bio focada em Engenharia Elétrica, Embarcados, Automação e Energia -->
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+          Estudante de Engenharia Elétrica na <strong>Escola de Engenharia de São Carlos (EESC-USP)</strong>. Atuo no desenvolvimento de soluções técnicas integrando <strong>sistemas embarcados</strong>, <strong>automação</strong>, <strong>eletrônica de potência e energia</strong> e <strong>software de simulação</strong> — transformando fundamentos de engenharia em protótipos validados em bancada.
+        </p>
+
+        <!-- Botões de Ação: Verde Escuro Principal + Branco com Acento Vermelho -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#projetos"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-verdão text-white font-medium text-sm sm:text-base hover:bg-verdão-hover transition-colors"
+          >
+            <span>Explorar Projetos</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+
+          <a
+            href="#contato"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-gray-900 border border-hairline hover:border-carmesim hover:text-carmesim font-medium text-sm sm:text-base transition-colors"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-carmesim"></span>
+            <span>Entrar em Contato</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSINATURA VISUAL DA CAMISA: Faixa Bicolor com Meio-Tom (Halftone) e Emblema Circular PHC -->
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 mt-16 sm:mt-20" aria-hidden="true">
+      <div class="shirt-chest-band rounded-full">
+        <!-- Emblema Circular Centralizado (estilo escudo da camisa) -->
+        <div class="relative z-10 w-11 h-11 rounded-full bg-white border-2 border-verdão p-0.5 shadow-xs flex items-center justify-center">
+          <div class="w-full h-full rounded-full border border-verdão/40 flex items-center justify-center">
+            <span class="font-display font-bold text-xs tracking-tight text-verdão">PHC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SEÇÃO SOBRE / FORMAÇÃO                                             -->
+  <!-- ===================================================================== -->
+  <section id="sobre" class="py-20 sm:py-24 bg-white border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 reveal">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
+        <!-- Coluna Esquerda: Título e Instituição -->
+        <div class="md:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-verdão font-semibold">
+            <span class="w-2 h-0.5 bg-verdão"></span>
+            <span>01 / Formação & Perfil</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 leading-snug">
+            Rigor analítico aplicado ao desenvolvimento de hardware e sistemas
+          </h2>
+          <div class="p-4 rounded-xl bg-gelo border border-hairline space-y-1 relative overflow-hidden">
+            <!-- Pequenas 3 listras verticais no canto do card -->
+            <div class="absolute top-0 right-4 flex gap-[2px]" aria-hidden="true">
+              <span class="w-[2px] h-4 bg-verdão"></span>
+              <span class="w-[2px] h-4 bg-verdão"></span>
+              <span class="w-[2px] h-4 bg-verdão"></span>
+            </div>
+            <p class="font-display font-bold text-sm text-verdão">
+              Universidade de São Paulo (USP)
+            </p>
+            <p class="text-xs sm:text-sm text-gray-600">
+              Graduação em Engenharia Elétrica — Escola de Engenharia de São Carlos (EESC)
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Frentes de Atuação -->
+        <div class="md:col-span-7 space-y-8">
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Minha formação na EESC-USP combina sólida base em eletromagnetismo, circuitos elétricos, sinais e sistemas com vivência prática em laboratório. Tenho especial interesse na concepção completa de projetos: desde a modelagem matemática e simulação computacional até o projeto de placas, programação de firmware e testes de desempenho.
+          </p>
+
+          <div class="divide-y divide-hairline border-t border-b border-hairline">
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-verdão shrink-0"></span>
+                <span class="font-display font-semibold text-sm sm:text-base text-gray-900">Sistemas Embarcados</span>
+              </div>
+              <span class="text-xs sm:text-sm text-gray-500 text-right">Microcontroladores, firmware C/C++ e telemetria</span>
+            </div>
+
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-carmesim shrink-0"></span>
+                <span class="font-display font-semibold text-sm sm:text-base text-gray-900">Potência & Energia</span>
+              </div>
+              <span class="text-xs sm:text-sm text-gray-500 text-right">Conversores CC-CC, qualidade de energia e acionamentos</span>
+            </div>
+
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-verdão shrink-0"></span>
+                <span class="font-display font-semibold text-sm sm:text-base text-gray-900">Automação & Software</span>
+              </div>
+              <span class="text-xs sm:text-sm text-gray-500 text-right">Controle PID, Python, MATLAB e análise de dados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SEÇÃO DE PROJETOS (FILTROS INTERATIVOS + CARDS GÊMEOS + MODAL)     -->
+  <!-- ===================================================================== -->
+  <section id="projetos" class="py-20 sm:py-24 bg-white border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8">
+      <!-- Cabeçalho -->
+      <div class="space-y-4 mb-10 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-carmesim font-semibold">
+          <span class="w-2 h-0.5 bg-carmesim"></span>
+          <span>02 / Portfólio Técnico</span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-gray-900">
+            Projetos Desenvolvidos
+          </h2>
+          <p class="text-sm text-gray-500 max-w-md">
+            Filtre por área de atuação ou selecione um projeto para visualizar a arquitetura, ferramentas e resultados.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div id="filter-bar" class="flex flex-wrap items-center gap-2.5 pb-8 mb-8 border-b border-hairline reveal">
+        <button
+          data-filter="todos"
+          class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-verdão text-white transition-colors cursor-pointer"
+        >
+          Todos
+        </button>
+        <button
+          data-filter="embarcados"
+          class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-gelo text-gray-700 border border-hairline hover:border-verdão transition-colors cursor-pointer"
+        >
+          Sistemas Embarcados
+        </button>
+        <button
+          data-filter="energia"
+          class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-gelo text-gray-700 border border-hairline hover:border-verdão transition-colors cursor-pointer"
+        >
+          Potência & Energia
+        </button>
+        <button
+          data-filter="automacao"
+          class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-gelo text-gray-700 border border-hairline hover:border-verdão transition-colors cursor-pointer"
+        >
+          Automação & Software
+        </button>
+      </div>
+
+      <!-- Grid de Projetos -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Preenchido dinamicamente via JavaScript a partir de projetosData -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SEÇÃO DE HABILIDADES TÉCNICAS                                      -->
+  <!-- ===================================================================== -->
+  <section id="habilidades" class="py-20 sm:py-24 bg-white border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 reveal">
+      <div class="space-y-3 mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-verdão font-semibold">
+          <span class="w-2 h-0.5 bg-verdão"></span>
+          <span>03 / Stack & Ferramentas</span>
+        </div>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-gray-900">
+          Habilidades Técnicas
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Bloco 1: Sistemas Embarcados & Hardware -->
+        <div class="p-6 rounded-2xl bg-gelo border border-hairline relative overflow-hidden space-y-4">
+          <div class="absolute top-0 right-5 flex gap-[2px]" aria-hidden="true">
+            <span class="w-[2px] h-4 bg-verdão"></span>
+            <span class="w-[2px] h-4 bg-verdão"></span>
+            <span class="w-[2px] h-4 bg-verdão"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-verdão"></span>
+            <h3 class="font-display font-bold text-base text-gray-900">Sistemas Embarcados</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li>Microcontroladores ESP32, STM32 e AVR</li>
+            <li>Firmware em C e C++ (RTOS e Bare-metal)</li>
+            <li>Barramentos I2C, SPI, UART, CAN e MQTT</li>
+            <li>Projeto de PCB e Esquemáticos (KiCad)</li>
+            <li>Instrumentação de Bancada e Depuração</li>
+          </ul>
+        </div>
+
+        <!-- Bloco 2: Potência & Energia -->
+        <div class="p-6 rounded-2xl bg-gelo border border-hairline relative overflow-hidden space-y-4">
+          <div class="absolute top-0 right-5 flex gap-[2px]" aria-hidden="true">
+            <span class="w-[2px] h-4 bg-carmesim"></span>
+            <span class="w-[2px] h-4 bg-carmesim"></span>
+            <span class="w-[2px] h-4 bg-carmesim"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-carmesim"></span>
+            <h3 class="font-display font-bold text-base text-gray-900">Potência & Energia</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li>Conversores Estáticos CC-CC e Inversores</li>
+            <li>Análise de Qualidade de Energia e Harmônicas</li>
+            <li>Simulação de Circuitos em LTSpice</li>
+            <li>Acionamento de Máquinas Elétricas e PWM</li>
+            <li>Condicionamento de Sensores de Tensão/Corrente</li>
+          </ul>
+        </div>
+
+        <!-- Bloco 3: Automação & Software -->
+        <div class="p-6 rounded-2xl bg-gelo border border-hairline relative overflow-hidden space-y-4">
+          <div class="absolute top-0 right-5 flex gap-[2px]" aria-hidden="true">
+            <span class="w-[2px] h-4 bg-verdão"></span>
+            <span class="w-[2px] h-4 bg-verdão"></span>
+            <span class="w-[2px] h-4 bg-verdão"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-verdão"></span>
+            <h3 class="font-display font-bold text-base text-gray-900">Automação & Software</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li>Controle Clássico e Digital (PID Discreto)</li>
+            <li>Python (NumPy, SciPy, Pandas, Matplotlib)</li>
+            <li>MATLAB & Simulink (Modelagem Dinâmica)</li>
+            <li>Processamento Digital de Sinais (FFT / Filtros)</li>
+            <li>Controle de Versão com Git e GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SEÇÃO DE CONTATO & RODAPÉ                                          -->
+  <!-- ===================================================================== -->
+  <section id="contato" class="py-20 sm:py-24 bg-gelo border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 reveal">
+      <div class="max-w-2xl space-y-6">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-carmesim font-semibold">
+          <span class="w-2 h-0.5 bg-carmesim"></span>
+          <span>04 / Contato</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-900">
+          Vamos conversar sobre engenharia e projetos.
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+          Disponível para oportunidades de estágio, iniciação científica, colaboração em pesquisa e desenvolvimento técnico em Engenharia Elétrica.
+        </p>
+
+        <!-- Botão de Copiar E-mail com Feedback Visual -->
+        <!-- EDITE AQUI: Atualize o atributo data-email e o texto abaixo com seu e-mail -->
+        <div class="pt-1">
+          <button
+            id="copy-email-btn"
+            data-email="paulo.castro@usp.br"
+            class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white border border-hairline hover:border-verdão text-gray-900 text-sm font-mono transition-colors cursor-pointer shadow-2xs"
+          >
+            <i data-lucide="mail" class="w-4 h-4 text-verdão"></i>
+            <span id="email-label">paulo.castro@usp.br</span>
+            <span id="copy-badge" class="ml-1 px-2.5 py-0.5 rounded-md bg-verdão-soft text-verdão font-sans text-xs font-semibold transition-colors">
+              Copiar
+            </span>
+          </button>
+        </div>
+
+        <!-- Links Diretos (LinkedIn, GitHub, Currículo Lattes) -->
+        <!-- EDITE AQUI: Insira suas URLs reais nos atributos href -->
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-sm font-medium text-gray-700">
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-verdão transition-colors"
+          >
+            <span>LinkedIn</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-verdão"></i>
+          </a>
+
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-verdão transition-colors"
+          >
+            <span>GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-verdão"></i>
+          </a>
+
+          <a
+            href="http://lattes.cnpq.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:text-carmesim transition-colors"
+          >
+            <span>Currículo Lattes</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-carmesim"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé com as 3 listras finas de fechamento -->
+  <footer class="bg-white border-t border-hairline">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <p>© <span id="current-year"></span> Paulo Henrique Fernandes de Castro</p>
+      <p class="font-mono">
+        Engenharia Elétrica • <span class="font-semibold text-verdão">EESC-USP</span>
+      </p>
+    </div>
+    <div class="w-full flex flex-col gap-[2px] pb-[2px] bg-white" aria-hidden="true">
+      <div class="h-[2px] w-full bg-verdão"></div>
+      <div class="h-[2px] w-full bg-verdão"></div>
+      <div class="h-[2px] w-full bg-verdão"></div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MODAL INTERATIVO DE DETALHES DO PROJETO                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-gray-900/40 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-hairline shadow-xl p-6 sm:p-10 relative">
+      <!-- Botão Fechar -->
+      <button
+        id="close-modal-btn"
+        aria-label="Fechar detalhes do projeto"
+        class="absolute top-6 right-6 p-2 rounded-lg text-gray-400 hover:text-carmesim hover:bg-carmesim-soft transition-colors cursor-pointer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Conteúdo Dinâmico -->
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. JAVASCRIPT (ARRAY EDITÁVEL projetosData, FILTROS E MODAL)          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // DADOS DOS PROJETOS (EDITE AQUI PARA ADICIONAR SEUS PROJETOS REAIS)
+    //
+    // Categorias disponíveis para o filtro:
+    // - 'embarcados' -> Sistemas Embarcados
+    // - 'energia'    -> Potência & Energia
+    // - 'automacao'  -> Automação & Software
+    // =========================================================================
+    const projetosData = [
+      {
+        id: 1,
+        numero: "01",
+        titulo: "Sistema de Telemetria Embarcada",
+        categoria: "embarcados",
+        categoriaLabel: "Sistemas Embarcados",
+        destaqueVermelho: false,
+        resumo: "Módulo de aquisição de dados em tempo real com sensores inerciais, barométricos e transmissão sem fio de baixa latência.",
+        objetivo: "Projetar e validar uma unidade embarcada compacta capaz de coletar variáveis físicas de operação em campo e transmiti-las para monitoramento remoto em bancada.",
+        arquitetura: "Baseado em microcontrolador ESP32 programado em C++ com arquitetura orientada a tarefas (FreeRTOS), integrando acelerômetro/giroscópio via barramento I2C, registro local em cartão SD (SPI) e telemetria sem fio via MQTT.",
+        resultados: "Taxa de amostragem estável de 100 Hz sem perda de pacotes e registro sincronizado de dados para pós-processamento em Python.",
+        stack: ["ESP32", "C++ / FreeRTOS", "I2C / SPI", "MQTT", "Telemetria"],
+        repoUrl: "https://github.com",
+        docUrl: ""
+      },
+      {
+        id: 2,
+        numero: "02",
+        titulo: "Conversor CC-CC Buck-Boost Regulado",
+        categoria: "energia",
+        categoriaLabel: "Potência & Energia",
+        destaqueVermelho: true,
+        resumo: "Fonte chaveada não-inversora capaz de elevar ou abaixar a tensão de entrada mantendo regulação estável na carga.",
+        objetivo: "Dimensionar, simular e prototipar um conversor CC-CC versátil para alimentação de cargas eletrônicas sensíveis a partir de baterias com ampla variação de tensão.",
+        arquitetura: "Topologia Buck-Boost com chaveamento MOSFET em alta frequência, driver de gate dedicado, indutor de potência dimensionado para condução contínua e malha de realimentação por PWM.",
+        resultados: "Eficiência média superior a 89% na faixa nominal de operação e ripple de tensão de saída inferior a 1,5% validado em osciloscópio.",
+        stack: ["Eletrônica de Potência", "LTSpice", "KiCad (PCB)", "PWM", "Instrumentação"],
+        repoUrl: "https://github.com",
+        docUrl: ""
+      },
+      {
+        id: 3,
+        numero: "03",
+        titulo: "Controle PID Digital de Motor CC",
+        categoria: "automacao",
+        categoriaLabel: "Automação & Software",
+        destaqueVermelho: false,
+        resumo: "Sistema de controle em malha fechada para regulação precisa de velocidade e posição angular em tempo real.",
+        objetivo: "Implementar um controlador PID discreto embarcado a partir da identificação experimental da planta e sintonia fina de resposta transitória.",
+        arquitetura: "Leitura de encoder óptico em quadratura por interrupções de hardware, algoritmo discreto com filtro derivativo e anti-windup, atuando sobre ponte H de potência via modulação PWM.",
+        resultados: "Redução de 65% no tempo de acomodação frente à malha aberta e rejeição rápida a perturbações mecânicas aplicadas ao eixo.",
+        stack: ["Controle Digital", "PID Discreto", "MATLAB / Simulink", "C Embarcado", "Encoder"],
+        repoUrl: "https://github.com",
+        docUrl: ""
+      },
+      {
+        id: 4,
+        numero: "04",
+        titulo: "Analisador de Qualidade de Energia",
+        categoria: "energia",
+        categoriaLabel: "Potência & Energia",
+        destaqueVermelho: true,
+        resumo: "Ferramenta computacional para cálculo de distorção harmônica total (THD), fator de potência e espectro de redes elétricas.",
+        objetivo: "Desenvolver um pipeline de processamento digital de sinais para diagnosticar distorções de tensão e corrente em instalações elétricas.",
+        arquitetura: "Aquisição de formas de onda senoidais distorcidas, aplicação de Transformada Rápida de Fourier (FFT) em Python e cálculo automático de valores RMS verdadeiros, potências ativa/reativa/aparente e componentes harmônicas.",
+        resultados: "Identificação automatizada de harmônicas ímpares predominantes (3ª, 5ª e 7ª ordem) e geração de gráficos técnicos de diagnóstico.",
+        stack: ["Python", "NumPy / SciPy", "FFT / DSP", "Qualidade de Energia", "Sistemas Elétricos"],
+        repoUrl: "https://github.com",
+        docUrl: ""
+      }
+    ];
+
+    // =========================================================================
+    // RENDERIZAÇÃO DOS CARDS DE PROJETO
+    // =========================================================================
+    const projectsGrid = document.getElementById('projects-grid');
+    let currentFilteredIds = projetosData.map((p) => p.id);
+
+    function renderProjects(filtro = 'todos') {
+      projectsGrid.innerHTML = '';
+
+      const lista = filtro === 'todos'
+        ? projetosData
+        : projetosData.filter((p) => p.categoria === filtro);
+
+      currentFilteredIds = lista.map((p) => p.id);
+
+      lista.forEach((projeto) => {
+        const dotColor = projeto.destaqueVermelho ? 'bg-carmesim' : 'bg-verdão';
+        const stripeColor = projeto.destaqueVermelho ? 'bg-carmesim' : 'bg-verdão';
+        const stackText = projeto.stack.join(' • ');
+
+        const card = document.createElement('article');
+        card.className = 'project-card group bg-gelo rounded-2xl border border-hairline hover:border-verdão p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Ver detalhes do projeto ${projeto.titulo}`);
+
+        card.addEventListener('click', () => openProjectModal(projeto.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openProjectModal(projeto.id);
+          }
+        });
+
+        card.innerHTML = `
+          <!-- Três listras sutis no canto superior direito do card -->
+          <div class="absolute top-0 right-6 flex gap-[2px]" aria-hidden="true">
+            <span class="w-[2px] h-4 ${stripeColor}"></span>
+            <span class="w-[2px] h-4 ${stripeColor}"></span>
+            <span class="w-[2px] h-4 ${stripeColor}"></span>
+          </div>
+
+          <div>
+            <!-- Linha Superior: Número + Categoria -->
+            <div class="flex items-center justify-between text-xs font-mono mb-6 pr-6">
+              <span class="text-verdão font-semibold">${projeto.numero}</span>
+              <span class="inline-flex items-center gap-2 text-gray-600">
+                <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+                ${projeto.categoriaLabel}
+              </span>
+            </div>
+
+            <!-- Título e Resumo -->
+            <h3 class="font-display font-bold text-xl text-gray-900 mb-3 leading-snug group-hover:text-verdão transition-colors">
+              ${projeto.titulo}
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+              ${projeto.resumo}
+            </p>
+          </div>
+
+          <!-- Rodapé do Card -->
+          <div class="pt-5 border-t border-hairline space-y-4">
+            <p class="text-xs font-mono text-gray-500 leading-relaxed">
+              ${stackText}
+            </p>
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-verdão group-hover:text-carmesim transition-colors">
+              <span>Ver detalhes técnicos</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </div>
+        `;
+
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // FILTROS INTERATIVOS
+    // =========================================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-verdão', 'text-white');
+          b.classList.add('bg-gelo', 'text-gray-700', 'border', 'border-hairline');
+        });
+
+        btn.classList.remove('bg-gelo', 'text-gray-700', 'border', 'border-hairline');
+        btn.classList.add('bg-verdão', 'text-white');
+
+        const filtro = btn.getAttribute('data-filter');
+        renderProjects(filtro);
+      });
+    });
+
+    // =========================================================================
+    // MODAL DE DETALHES DO PROJETO
+    // =========================================================================
+    const modal = document.getElementById('project-modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openProjectModal(projectId) {
+      const projeto = projetosData.find((p) => p.id === projectId);
+      if (!projeto) return;
+
+      const dotColor = projeto.destaqueVermelho ? 'bg-carmesim' : 'bg-verdão';
+
+      const idx = currentFilteredIds.indexOf(projectId);
+      const prevId = idx > 0 ? currentFilteredIds[idx - 1] : null;
+      const nextId = idx >= 0 && idx < currentFilteredIds.length - 1 ? currentFilteredIds[idx + 1] : null;
+
+      const tagsHtml = projeto.stack
+        .map((item) => `<span class="px-2.5 py-1 rounded-lg bg-gelo border border-hairline text-gray-700 font-mono text-xs">${item}</span>`)
+        .join('');
+
+      const docLinkHtml = projeto.docUrl
+        ? `<a href="${projeto.docUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-carmesim hover:underline">
+             <span>Documentação</span>
+             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+           </a>`
+        : '';
+
+      modalContent.innerHTML = `
+        <div class="space-y-6">
+          <!-- Cabeçalho do Modal -->
+          <div class="space-y-2 pr-8">
+            <div class="flex items-center gap-2.5 text-xs font-mono text-gray-500">
+              <span class="text-verdão font-semibold">Projeto ${projeto.numero}</span>
+              <span>•</span>
+              <span class="inline-flex items-center gap-1.5 text-gray-800">
+                <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+                ${projeto.categoriaLabel}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-gray-900">
+              ${projeto.titulo}
+            </h3>
+          </div>
+
+          <!-- Seções Técnicas -->
+          <div class="divide-y divide-hairline border-t border-b border-hairline">
+            <div class="py-4 space-y-1.5">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-verdão font-semibold">Objetivo</h4>
+              <p class="text-gray-600 leading-relaxed text-sm">${projeto.objetivo}</p>
+            </div>
+
+            <div class="py-4 space-y-1.5">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-gray-900 font-semibold">Arquitetura & Solução Técnica</h4>
+              <p class="text-gray-600 leading-relaxed text-sm">${projeto.arquitetura}</p>
+            </div>
+
+            <div class="py-4 space-y-1.5">
+              <h4 class="font-mono text-xs uppercase tracking-wider text-carmesim font-semibold">Resultados & Validação</h4>
+              <p class="text-gray-600 leading-relaxed text-sm">${projeto.resultados}</p>
+            </div>
+          </div>
+
+          <!-- Tecnologias -->
+          <div class="space-y-2.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-gray-500">Tecnologias Utilizadas</h4>
+            <div class="flex flex-wrap gap-2">
+              ${tagsHtml}
+            </div>
+          </div>
+
+          <!-- Links & Navegação -->
+          <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-5">
+              <a
+                href="${projeto.repoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-verdão hover:underline"
+              >
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>Ver Repositório</span>
+              </a>
+              ${docLinkHtml}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                ${prevId ? `onclick="openProjectModal(${prevId})"` : 'disabled'}
+                class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium ${prevId ? 'text-gray-800 hover:border-verdão cursor-pointer' : 'text-gray-300 cursor-not-allowed'}"
+              >
+                ← Anterior
+              </button>
+              <button
+                ${nextId ? `onclick="openProjectModal(${nextId})"` : 'disabled'}
+                class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium ${nextId ? 'text-gray-800 hover:border-verdão cursor-pointer' : 'text-gray-300 cursor-not-allowed'}"
+              >
+                Próximo →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // =========================================================================
+    // BOTÃO DE COPIAR E-MAIL COM FEEDBACK VISUAL
+    // =========================================================================
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyBadge = document.getElementById('copy-badge');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.getAttribute('data-email');
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyBadge.textContent = 'Copiado!';
+      copyBadge.classList.remove('bg-verdão-soft', 'text-verdão');
+      copyBadge.classList.add('bg-verdão', 'text-white');
+
+      setTimeout(() => {
+        copyBadge.textContent = 'Copiar';
+        copyBadge.classList.remove('bg-verdão', 'text-white');
+        copyBadge.classList.add('bg-verdão-soft', 'text-verdão');
+      }, 2200);
+    });
+
+    // =========================================================================
+    // MENU MOBILE & ANIMAÇÕES SUAVES AO ROLAR
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Inicialização
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderProjects('todos');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
