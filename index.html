@@ -213,7 +213,7 @@
 
         <!-- Mini Bio focada em Engenharia Elétrica, Embarcados, Automação e Energia -->
         <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
-          Estudante de Engenharia Elétrica na <strong>Escola de Engenharia de São Carlos (EESC-USP)</strong>. Atuo no desenvolvimento de soluções técnicas integrando <strong>sistemas embarcados</strong>, <strong>automação</strong>, <strong>eletrônica de potência e energia</strong> e <strong>software de simulação</strong> — transformando fundamentos de engenharia em protótipos validados em bancada.
+          Estudante de Engenharia Elétrica na <strong>Escola de Engenharia de São Carlos (EESC-USP)</strong> e pesquisador de <strong>Iniciação Científica</strong>. Atuo no desenvolvimento de soluções técnicas integrando <strong>modelagem computacional em Python</strong>, <strong>sistemas embarcados</strong>, <strong>automação</strong> e <strong>eletrônica de potência e energia</strong> — transformando fundamentos de engenharia em protótipos e análises validadas.
         </p>
 
         <!-- Botões de Ação: Verde Escuro Principal + Branco com Acento Vermelho -->
@@ -290,6 +290,14 @@
           <div class="divide-y divide-hairline border-t border-b border-hairline">
             <div class="py-4 flex items-center justify-between gap-4">
               <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-carmesim shrink-0"></span>
+                <span class="font-display font-semibold text-sm sm:text-base text-gray-900">Iniciação Científica (IC)</span>
+              </div>
+              <span class="text-xs sm:text-sm text-gray-500 text-right">Pesquisa aplicada, Python, Google Colab e modelagem</span>
+            </div>
+
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-verdão shrink-0"></span>
                 <span class="font-display font-semibold text-sm sm:text-base text-gray-900">Sistemas Embarcados</span>
               </div>
@@ -326,14 +334,14 @@
       <div class="space-y-4 mb-10 reveal">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-carmesim font-semibold">
           <span class="w-2 h-0.5 bg-carmesim"></span>
-          <span>02 / Portfólio Técnico</span>
+          <span>02 / Portfólio Técnico & Pesquisa</span>
         </div>
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2 class="font-display font-bold text-2xl sm:text-4xl text-gray-900">
             Projetos Desenvolvidos
           </h2>
           <p class="text-sm text-gray-500 max-w-md">
-            Filtre por área de atuação ou selecione um projeto para visualizar a arquitetura, ferramentas e resultados.
+            Filtre por área de atuação ou selecione um projeto para visualizar a arquitetura, ferramentas, notebooks e resultados.
           </p>
         </div>
       </div>
@@ -345,6 +353,12 @@
           class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-verdão text-white transition-colors cursor-pointer"
         >
           Todos
+        </button>
+        <button
+          data-filter="ic"
+          class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-gelo text-gray-700 border border-hairline hover:border-carmesim transition-colors cursor-pointer"
+        >
+          Iniciação Científica
         </button>
         <button
           data-filter="embarcados"
@@ -489,22 +503,12 @@
         <!-- EDITE AQUI: Insira suas URLs reais nos atributos href -->
         <div class="pt-4 flex flex-wrap items-center gap-6 text-sm font-medium text-gray-700">
           <a
-            href="https://www.linkedin.com"
+            href="https://github.com/phfc04"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 hover:text-verdão transition-colors"
           >
-            <span>LinkedIn</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-verdão"></i>
-          </a>
-
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 hover:text-verdão transition-colors"
-          >
-            <span>GitHub</span>
+            <span>GitHub (phfc04)</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-verdão"></i>
           </a>
 
@@ -566,9 +570,10 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // DADOS DOS PROJETOS (EDITE AQUI PARA ADICIONAR SEUS PROJETOS REAIS)
+    // DADOS DOS PROJETOS (EDITE AQUI PARA ADICIONAR OU PERSONALIZAR SEUS PROJETOS)
     //
     // Categorias disponíveis para o filtro:
+    // - 'ic'         -> Iniciação Científica (Destaque Principal)
     // - 'embarcados' -> Sistemas Embarcados
     // - 'energia'    -> Potência & Energia
     // - 'automacao'  -> Automação & Software
@@ -576,62 +581,89 @@
     const projetosData = [
       {
         id: 1,
-        numero: "01",
+        numero: "01 • DESTAQUE",
+        titulo: "Iniciação Científica — Modelagem e Análise Computacional em Engenharia Elétrica",
+        categoria: "ic",
+        categoriaLabel: "Iniciação Científica • EESC-USP",
+        badgeInstitucional: "Iniciação Científica • EESC-USP",
+        destaquePrincipal: true,
+        destaqueVermelho: true,
+        // EDITE AQUI: Cole abaixo o resumo, objetivo, arquitetura, resultados e o link exato do seu Google Colab
+        resumo: "Pesquisa de Iniciação Científica desenvolvida na EESC-USP utilizando Python no Google Colab para processamento de sinais, modelagem matemática e análise quantitativa de dados experimentais.",
+        objetivo: "Investigar, modelar e validar computacionalmente o comportamento de sistemas elétricos e sinais experimentais por meio de algoritmos reprodutíveis em ambiente Python.",
+        arquitetura: "Pipeline estruturado em notebooks no Google Colab com tratamento e filtragem de séries temporais (NumPy, SciPy e Pandas), simulação numérica de modelos físicos e geração automatizada de visualizações técnicas (Matplotlib).",
+        resultados: "Consolidação de ambiente analítico reprodutível em nuvem com validação estatística dos modelos propostos e documentação completa dos experimentos em notebook.",
+        stack: ["Python", "Google Colab", "NumPy / SciPy", "Pandas", "Matplotlib", "Processamento de Sinais"],
+        colabUrl: "https://colab.research.google.com/", // <-- SUBSTITUA PELO LINK DO SEU NOTEBOOK NO COLAB
+        repoUrl: "https://github.com/phfc04",
+        docUrl: ""
+      },
+      {
+        id: 2,
+        numero: "02",
         titulo: "Sistema de Telemetria Embarcada",
         categoria: "embarcados",
         categoriaLabel: "Sistemas Embarcados",
+        destaquePrincipal: false,
         destaqueVermelho: false,
         resumo: "Módulo de aquisição de dados em tempo real com sensores inerciais, barométricos e transmissão sem fio de baixa latência.",
         objetivo: "Projetar e validar uma unidade embarcada compacta capaz de coletar variáveis físicas de operação em campo e transmiti-las para monitoramento remoto em bancada.",
         arquitetura: "Baseado em microcontrolador ESP32 programado em C++ com arquitetura orientada a tarefas (FreeRTOS), integrando acelerômetro/giroscópio via barramento I2C, registro local em cartão SD (SPI) e telemetria sem fio via MQTT.",
         resultados: "Taxa de amostragem estável de 100 Hz sem perda de pacotes e registro sincronizado de dados para pós-processamento em Python.",
         stack: ["ESP32", "C++ / FreeRTOS", "I2C / SPI", "MQTT", "Telemetria"],
-        repoUrl: "https://github.com",
+        colabUrl: "",
+        repoUrl: "https://github.com/phfc04",
         docUrl: ""
       },
       {
-        id: 2,
-        numero: "02",
+        id: 3,
+        numero: "03",
         titulo: "Conversor CC-CC Buck-Boost Regulado",
         categoria: "energia",
         categoriaLabel: "Potência & Energia",
+        destaquePrincipal: false,
         destaqueVermelho: true,
         resumo: "Fonte chaveada não-inversora capaz de elevar ou abaixar a tensão de entrada mantendo regulação estável na carga.",
         objetivo: "Dimensionar, simular e prototipar um conversor CC-CC versátil para alimentação de cargas eletrônicas sensíveis a partir de baterias com ampla variação de tensão.",
         arquitetura: "Topologia Buck-Boost com chaveamento MOSFET em alta frequência, driver de gate dedicado, indutor de potência dimensionado para condução contínua e malha de realimentação por PWM.",
         resultados: "Eficiência média superior a 89% na faixa nominal de operação e ripple de tensão de saída inferior a 1,5% validado em osciloscópio.",
         stack: ["Eletrônica de Potência", "LTSpice", "KiCad (PCB)", "PWM", "Instrumentação"],
-        repoUrl: "https://github.com",
+        colabUrl: "",
+        repoUrl: "https://github.com/phfc04",
         docUrl: ""
       },
       {
-        id: 3,
-        numero: "03",
+        id: 4,
+        numero: "04",
         titulo: "Controle PID Digital de Motor CC",
         categoria: "automacao",
         categoriaLabel: "Automação & Software",
+        destaquePrincipal: false,
         destaqueVermelho: false,
         resumo: "Sistema de controle em malha fechada para regulação precisa de velocidade e posição angular em tempo real.",
         objetivo: "Implementar um controlador PID discreto embarcado a partir da identificação experimental da planta e sintonia fina de resposta transitória.",
         arquitetura: "Leitura de encoder óptico em quadratura por interrupções de hardware, algoritmo discreto com filtro derivativo e anti-windup, atuando sobre ponte H de potência via modulação PWM.",
         resultados: "Redução de 65% no tempo de acomodação frente à malha aberta e rejeição rápida a perturbações mecânicas aplicadas ao eixo.",
         stack: ["Controle Digital", "PID Discreto", "MATLAB / Simulink", "C Embarcado", "Encoder"],
-        repoUrl: "https://github.com",
+        colabUrl: "",
+        repoUrl: "https://github.com/phfc04",
         docUrl: ""
       },
       {
-        id: 4,
-        numero: "04",
+        id: 5,
+        numero: "05",
         titulo: "Analisador de Qualidade de Energia",
         categoria: "energia",
         categoriaLabel: "Potência & Energia",
+        destaquePrincipal: false,
         destaqueVermelho: true,
         resumo: "Ferramenta computacional para cálculo de distorção harmônica total (THD), fator de potência e espectro de redes elétricas.",
         objetivo: "Desenvolver um pipeline de processamento digital de sinais para diagnosticar distorções de tensão e corrente em instalações elétricas.",
         arquitetura: "Aquisição de formas de onda senoidais distorcidas, aplicação de Transformada Rápida de Fourier (FFT) em Python e cálculo automático de valores RMS verdadeiros, potências ativa/reativa/aparente e componentes harmônicas.",
         resultados: "Identificação automatizada de harmônicas ímpares predominantes (3ª, 5ª e 7ª ordem) e geração de gráficos técnicos de diagnóstico.",
         stack: ["Python", "NumPy / SciPy", "FFT / DSP", "Qualidade de Energia", "Sistemas Elétricos"],
-        repoUrl: "https://github.com",
+        colabUrl: "",
+        repoUrl: "https://github.com/phfc04",
         docUrl: ""
       }
     ];
@@ -655,9 +687,10 @@
         const dotColor = projeto.destaqueVermelho ? 'bg-carmesim' : 'bg-verdão';
         const stripeColor = projeto.destaqueVermelho ? 'bg-carmesim' : 'bg-verdão';
         const stackText = projeto.stack.join(' • ');
+        const isFeatured = Boolean(projeto.destaquePrincipal);
 
         const card = document.createElement('article');
-        card.className = 'project-card group bg-gelo rounded-2xl border border-hairline hover:border-verdão p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden';
+        card.className = `project-card group bg-gelo rounded-2xl border ${isFeatured ? 'md:col-span-2 border-verdão/40 bg-white shadow-xs' : 'border-hairline'} hover:border-verdão p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden`;
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `Ver detalhes do projeto ${projeto.titulo}`);
@@ -670,6 +703,23 @@
           }
         });
 
+        const institutionalBadgeHtml = projeto.badgeInstitucional
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-carmesim-soft border border-carmesim/20 text-carmesim font-mono text-[11px] font-semibold">
+               <span class="w-1.5 h-1.5 rounded-full bg-carmesim"></span>
+               ${projeto.badgeInstitucional}
+             </span>`
+          : `<span class="inline-flex items-center gap-2 text-gray-600">
+               <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+               ${projeto.categoriaLabel}
+             </span>`;
+
+        const colabQuickBadge = projeto.colabUrl
+          ? `<span class="inline-flex items-center gap-1 text-xs font-mono text-gray-600 bg-gelo px-2.5 py-1 rounded-md border border-hairline">
+               <i data-lucide="file-code-2" class="w-3.5 h-3.5 text-carmesim"></i>
+               <span>Google Colab</span>
+             </span>`
+          : '';
+
         card.innerHTML = `
           <!-- Três listras sutis no canto superior direito do card -->
           <div class="absolute top-0 right-6 flex gap-[2px]" aria-hidden="true">
@@ -679,38 +729,40 @@
           </div>
 
           <div>
-            <!-- Linha Superior: Número + Categoria -->
-            <div class="flex items-center justify-between text-xs font-mono mb-6 pr-6">
+            <!-- Linha Superior: Número + Categoria / Badge -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono mb-6 pr-6">
               <span class="text-verdão font-semibold">${projeto.numero}</span>
-              <span class="inline-flex items-center gap-2 text-gray-600">
-                <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-                ${projeto.categoriaLabel}
-              </span>
+              ${institutionalBadgeHtml}
             </div>
 
             <!-- Título e Resumo -->
-            <h3 class="font-display font-bold text-xl text-gray-900 mb-3 leading-snug group-hover:text-verdão transition-colors">
+            <h3 class="font-display font-bold ${isFeatured ? 'text-xl sm:text-2xl' : 'text-xl'} text-gray-900 mb-3 leading-snug group-hover:text-verdão transition-colors">
               ${projeto.titulo}
             </h3>
-            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+            <p class="text-sm text-gray-600 leading-relaxed mb-6 ${isFeatured ? 'max-w-3xl' : ''}">
               ${projeto.resumo}
             </p>
           </div>
 
           <!-- Rodapé do Card -->
-          <div class="pt-5 border-t border-hairline space-y-4">
+          <div class="pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p class="text-xs font-mono text-gray-500 leading-relaxed">
               ${stackText}
             </p>
-            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-verdão group-hover:text-carmesim transition-colors">
-              <span>Ver detalhes técnicos</span>
-              <span class="transition-transform group-hover:translate-x-1">→</span>
+            <div class="flex items-center gap-3 shrink-0">
+              ${colabQuickBadge}
+              <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-verdão group-hover:text-carmesim transition-colors">
+                <span>Ver detalhes técnicos</span>
+                <span class="transition-transform group-hover:translate-x-1">→</span>
+              </div>
             </div>
           </div>
         `;
 
         projectsGrid.appendChild(card);
       });
+
+      lucide.createIcons();
     }
 
     // =========================================================================
@@ -754,6 +806,13 @@
         .map((item) => `<span class="px-2.5 py-1 rounded-lg bg-gelo border border-hairline text-gray-700 font-mono text-xs">${item}</span>`)
         .join('');
 
+      const colabLinkHtml = projeto.colabUrl
+        ? `<a href="${projeto.colabUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-carmesim text-white text-xs sm:text-sm font-semibold hover:bg-carmesim-hover transition-colors">
+             <i data-lucide="external-link" class="w-4 h-4"></i>
+             <span>Abrir Notebook no Colab</span>
+           </a>`
+        : '';
+
       const docLinkHtml = projeto.docUrl
         ? `<a href="${projeto.docUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-carmesim hover:underline">
              <span>Documentação</span>
@@ -765,7 +824,7 @@
         <div class="space-y-6">
           <!-- Cabeçalho do Modal -->
           <div class="space-y-2 pr-8">
-            <div class="flex items-center gap-2.5 text-xs font-mono text-gray-500">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-gray-500">
               <span class="text-verdão font-semibold">Projeto ${projeto.numero}</span>
               <span>•</span>
               <span class="inline-flex items-center gap-1.5 text-gray-800">
@@ -786,7 +845,7 @@
             </div>
 
             <div class="py-4 space-y-1.5">
-              <h4 class="font-mono text-xs uppercase tracking-wider text-gray-900 font-semibold">Arquitetura & Solução Técnica</h4>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-gray-900 font-semibold">Arquitetura & Metodologia</h4>
               <p class="text-gray-600 leading-relaxed text-sm">${projeto.arquitetura}</p>
             </div>
 
@@ -806,7 +865,8 @@
 
           <!-- Links & Navegação -->
           <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-5">
+            <div class="flex flex-wrap items-center gap-4">
+              ${colabLinkHtml}
               <a
                 href="${projeto.repoUrl}"
                 target="_blank"
