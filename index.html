@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Paulo Henrique Fernandes de Castro (PHFC) — Engenharia Elétrica EESC-USP. Iniciação Científica, Hackathons, Análise de Dados e Sistemas Elétricos." />
   <title>PHFC — Paulo Henrique Fernandes de Castro | Engenharia Elétrica EESC-USP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,8 +15,10 @@
       --surface-subtle: #fafafa;
       --text: #111315;
       --text-muted: #525860;
-      --border: #e6e8eb;
+      --border: #eaeaea;
+      --border-strong: #d4d8dd;
       --green: #0b3b24;
+      --green-dark: #072818;
       --green-soft: rgba(11, 59, 36, 0.08);
       --red: #d91e2a;
       --red-soft: rgba(217, 30, 42, 0.08);
@@ -59,11 +62,13 @@
       padding: 0 24px;
     }
 
+    /* Assinatura superior: 3 listras finas verdes + detalhe em V vermelho */
     .top-stripes {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding-top: 10px;
+      padding-top: 8px;
+      background: var(--bg);
     }
 
     .top-stripes span {
@@ -77,19 +82,22 @@
       display: flex;
       justify-content: center;
       margin-top: -1px;
+      background: var(--bg);
     }
 
     .v-chevron {
       width: 0;
       height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
       border-top: 9px solid var(--red);
     }
 
+    /* Cabeçalho */
     header {
       border-bottom: 1px solid var(--border);
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 30;
@@ -106,19 +114,34 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 1.15rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      color: var(--green);
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
+    .brand-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot-green,
+    .dot-red {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--red);
       display: inline-block;
+    }
+
+    .dot-green {
+      background: var(--green);
+    }
+
+    .dot-red {
+      background: var(--red);
     }
 
     .nav-links {
@@ -129,12 +152,17 @@
       color: var(--text-muted);
     }
 
+    .nav-links a {
+      transition: color 0.16s ease;
+    }
+
     .nav-links a:hover {
       color: var(--green);
     }
 
+    /* Hero */
     .hero {
-      padding: 64px 0 44px;
+      padding: 68px 0 42px;
     }
 
     .eyebrow {
@@ -147,12 +175,12 @@
       margin-bottom: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .eyebrow::before {
       content: "";
-      width: 18px;
+      width: 22px;
       height: 2px;
       background: var(--red);
       display: inline-block;
@@ -160,17 +188,18 @@
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-      line-height: 1.12;
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+      line-height: 1.1;
       letter-spacing: -0.025em;
       font-weight: 700;
       max-width: 22ch;
       margin-bottom: 18px;
+      color: var(--text);
     }
 
     .hero-bio {
       max-width: 68ch;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text-muted);
       margin-bottom: 28px;
     }
@@ -190,7 +219,7 @@
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 500;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       transition: all 0.18s ease;
     }
 
@@ -201,7 +230,8 @@
     }
 
     .btn-primary:hover {
-      background: #082b1a;
+      background: var(--green-dark);
+      border-color: var(--green-dark);
     }
 
     .btn-secondary {
@@ -214,47 +244,67 @@
       color: var(--green);
     }
 
+    /* Faixa bicolor em halftone (verde -> vermelho) + emblema circular PHFC */
     .halftone-divider {
       position: relative;
-      height: 64px;
-      margin: 12px 0 52px;
+      height: 76px;
+      margin: 14px 0 46px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .halftone-bar {
+    .halftone-half {
       position: absolute;
-      inset: 50% 0 auto;
+      top: 50%;
       transform: translateY(-50%);
-      height: 14px;
-      background:
-        radial-gradient(circle, var(--green) 1.5px, transparent 1.7px) 0 0 / 8px 7px repeat-x,
-        linear-gradient(90deg, rgba(11, 59, 36, 0.14) 0%, rgba(217, 30, 42, 0.14) 100%);
+      height: 18px;
+      width: 50%;
+    }
+
+    .halftone-half--left {
+      left: 0;
+      background-image: radial-gradient(circle, var(--green) 1.6px, transparent 1.9px);
+      background-size: 8px 8px;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 100%);
+    }
+
+    .halftone-half--right {
+      right: 0;
+      background-image: radial-gradient(circle, var(--red) 1.6px, transparent 1.9px);
+      background-size: 8px 8px;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.95) 100%);
     }
 
     .emblem-phfc {
       position: relative;
       z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
       background: var(--bg);
-      border: 1.5px solid var(--green);
-      color: var(--green);
+      border: 2px solid var(--green);
+      box-shadow: 0 0 0 6px var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
-      padding: 8px 16px;
-      border-radius: 999px;
-      box-shadow: 0 0 0 6px var(--bg);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--green);
     }
 
     .emblem-phfc span {
       color: var(--red);
     }
 
+    /* Seções */
     section {
-      padding: 24px 0 64px;
+      padding: 20px 0 60px;
     }
 
     .section-head {
@@ -270,16 +320,38 @@
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .section-sub {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
     }
 
+    /* Sobre Mim */
+    .about-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+
+    .about-text {
+      font-size: 0.99rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 82ch;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Filtros */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -288,9 +360,9 @@
     }
 
     .filter-btn {
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--text-muted);
       font-size: 0.85rem;
@@ -309,6 +381,7 @@
       color: #ffffff;
     }
 
+    /* Grid de Projetos */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -320,23 +393,42 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      gap: 18px;
+      overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 18px;
+      width: 28px;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--green) 0,
+        var(--green) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      opacity: 0.85;
     }
 
     .project-card:hover {
       border-color: var(--green);
       transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(11, 59, 36, 0.06);
     }
 
     .project-card--featured {
       grid-column: 1 / -1;
       background: var(--surface-subtle);
-      border-color: rgba(11, 59, 36, 0.28);
+      border-color: rgba(11, 59, 36, 0.3);
     }
 
     .card-top {
@@ -345,12 +437,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding-right: 36px;
     }
 
     .card-index {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .badge {
@@ -358,7 +452,7 @@
       font-size: 0.73rem;
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .badge-green {
@@ -376,11 +470,11 @@
       font-size: 1.2rem;
       font-weight: 700;
       line-height: 1.3;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .project-card--featured .project-title {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
     }
 
     .project-summary {
@@ -397,7 +491,7 @@
 
     .tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text);
       background: var(--bg);
       border: 1px solid var(--border);
@@ -411,12 +505,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .link-action {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--green);
       background: none;
@@ -430,14 +524,19 @@
 
     .ext-link {
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--red);
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--red-soft);
+      transition: background 0.16s ease;
     }
 
     .ext-link:hover {
-      text-decoration: underline;
+      background: rgba(217, 30, 42, 0.16);
     }
 
+    /* Contato */
     .contact-box {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -471,10 +570,11 @@
       gap: 12px;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 19, 21, 0.55);
+      background: rgba(17, 19, 21, 0.56);
       display: none;
       align-items: center;
       justify-content: center;
@@ -490,12 +590,12 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
       padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.16);
     }
 
     .modal-header {
@@ -503,29 +603,35 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 700;
       line-height: 1.25;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .close-btn {
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      font-size: 1.1rem;
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
       color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
     }
 
     .modal-section {
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
     .modal-section h4 {
@@ -538,7 +644,7 @@
     }
 
     .modal-section p {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
@@ -558,9 +664,17 @@
         grid-template-columns: 1fr;
       }
 
+      .hero {
+        padding: 48px 0 32px;
+      }
+
       .nav-links {
         gap: 14px;
-        font-size: 0.84rem;
+        font-size: 0.85rem;
+      }
+
+      .about-card {
+        padding: 20px;
       }
     }
   </style>
@@ -579,9 +693,13 @@
     <div class="container nav-inner">
       <a href="#topo" class="brand">
         <span>PHFC</span>
-        <span class="brand-dot"></span>
+        <span class="brand-dots" aria-hidden="true">
+          <span class="dot-green"></span>
+          <span class="dot-red"></span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
         <a href="#contato">Contato</a>
         <a href="https://github.com/phfc04" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -595,12 +713,11 @@
         <div class="eyebrow">Engenharia Elétrica • EESC-USP</div>
         <h1>Paulo Henrique Fernandes de Castro</h1>
         <p class="hero-bio">
-          Estudante de Engenharia Elétrica na EESC-USP com interesse em análise de dados, estrutura de capital,
-          sistemas digitais e soluções aplicadas a problemas reais. Desenvolvo pesquisa em Iniciação Científica no
-          ambiente Google Colab e participo de hackathons e projetos técnicos em equipe.
+          Engenharia, análise de dados e modelagem aplicada a problemas reais — conectando rigor técnico,
+          pesquisa quantitativa e visão de negócio.
         </p>
         <div class="hero-actions">
-          <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+          <a href="#projetos" class="btn btn-primary">Explorar projetos</a>
           <a href="https://colab.research.google.com/drive/1DcwdmD_QtKFG8XbLQJWq6ktr2FjFY9Xn#scrollTo=99e9db7d" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Abrir IC no Colab</a>
           <a href="#contato" class="btn btn-secondary">Contato</a>
         </div>
@@ -609,21 +726,45 @@
 
     <div class="container">
       <div class="halftone-divider" aria-hidden="true">
-        <div class="halftone-bar"></div>
+        <div class="halftone-half halftone-half--left"></div>
+        <div class="halftone-half halftone-half--right"></div>
         <div class="emblem-phfc">PH<span>FC</span></div>
       </div>
     </div>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sobre Mim</h2>
+            <p class="section-sub">Formação, interesses e atuação em pesquisa e projetos.</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <p class="about-text">
+            Sou graduando em <strong>Engenharia Elétrica na EESC-USP</strong>, em São Carlos, com perfil analítico e
+            interesse na interseção entre engenharia, análise de dados e tomada de decisão estratégica. Na minha
+            <strong>Iniciação Científica</strong>, estruturo bases de dados em Python e Google Colab para investigar a
+            estrutura de capital, o capital humano e modelos iniciais de predição de sobrevivência de empresas no setor
+            de Mobilidade Aérea Avançada (AAM). Também atuo em desafios de inovação em equipe — como no
+            <strong>SancaThon 2026 (2º lugar)</strong>, onde conduzi o pitch e colaborei na concepção técnica e de
+            negócio do projeto Aratiri. Busco oportunidades de estágio ou trainee em que eu possa aplicar raciocínio
+            quantitativo, programação e visão sistêmica para gerar resultados concretos.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section id="projetos">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 class="section-title">Projetos &amp; Pesquisas</h2>
-            <p class="section-sub">Selecione uma categoria ou abra um card para ver detalhes completos.</p>
+            <p class="section-sub">Filtre por área ou clique em um projeto para ver objetivo, arquitetura e resultados.</p>
           </div>
         </div>
 
-        <div class="filters" role="tablist" aria-label="Filtrar projetos">
+        <div class="filters" role="tablist" aria-label="Filtrar projetos por categoria">
           <button class="filter-btn active" data-filter="Todos">Todos</button>
           <button class="filter-btn" data-filter="Iniciação Científica">Iniciação Científica</button>
           <button class="filter-btn" data-filter="Hackathons">Hackathons</button>
@@ -641,7 +782,7 @@
         <div class="contact-box">
           <div>
             <h2 class="section-title">Contato &amp; Links</h2>
-            <p class="section-sub">Disponível para oportunidades de estágio, pesquisa e projetos em Engenharia Elétrica e dados.</p>
+            <p class="section-sub">Aberto a oportunidades de estágio, trainee, pesquisa e projetos em engenharia e dados.</p>
           </div>
           <div class="contact-links">
             <a href="https://github.com/phfc04" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub (phfc04)</a>
@@ -656,10 +797,11 @@
   <footer>
     <div class="container footer-inner">
       <span>PHFC — Paulo Henrique Fernandes de Castro • EESC-USP</span>
-      <span>São Carlos, SP</span>
+      <span>São Carlos, SP • phfc04.github.io</span>
     </div>
   </footer>
 
+  <!-- Modal de Detalhes -->
   <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -678,12 +820,12 @@
       </div>
 
       <div class="modal-section">
-        <h4>Abordagem e Arquitetura</h4>
+        <h4>Abordagem &amp; Arquitetura</h4>
         <p id="modalArchitecture"></p>
       </div>
 
       <div class="modal-section">
-        <h4>Resultados e Destaques</h4>
+        <h4>Resultados &amp; Destaques</h4>
         <p id="modalResults"></p>
       </div>
 
@@ -711,11 +853,11 @@
         badge: "Iniciação Científica • EESC-USP",
         category: "Iniciação Científica",
         title: "Estrutura de Capital, Capital Humano e Sobrevivência de Empresas em AAM",
-        summary: "Análise de dados sobre estrutura de capital, fontes de financiamento e capital humano em empresas de Mobilidade Aérea Avançada (AAM), com agente analítico em Python/Colab e estruturação de um modelo inicial de predição de sobrevivência de empresas.",
+        summary: "Pesquisa em análise de dados sobre estrutura de capital, fontes de financiamento e capital humano em empresas de Mobilidade Aérea Avançada (AAM), com notebook reprodutível no Google Colab e estruturação de um modelo inicial de predição de sobrevivência empresarial.",
         objective: "Analisar dados de estrutura de capital, fontes de financiamento e capital humano de empresas para investigar padrões de resiliência financeira e estruturar um modelo inicial de predição de sobrevivência de empresas em ambiente Python.",
-        architecture: "Organização de bases relacionais em CSV (empresas, estrutura de mercado, rodadas/crédito e capital humano), tratamento explícito de dados não divulgados, análises comparativas em Python e agente analítico com execução de código no Google Colab.",
-        resultados: "Base estruturada comparando companhias listadas e entrantes de capital fechado no setor de AAM, com fluxo reprodutível no Google Colab e base para o modelo inicial de predição de sobrevivência empresarial.",
-        tags: ["Python", "Google Colab", "Análise de Dados", "Estrutura de Capital", "Capital Humano"],
+        architecture: "Construção de tabelas relacionais padronizadas em CSV (cadastro de empresas, estrutura de mercado, eventos de captação/crédito e capital humano), tratamento explícito de dados não divulgados sem imputação artificial de zero, análises comparativas e correlação de Spearman em Python, além de agente analítico integrado ao Google Colab.",
+        resultados: "Base comparativa estruturada abrangendo companhias listadas (Embraer, Eve Air Mobility e Beta Technologies) e entrantes de capital fechado (Heart Aerospace, Electra.aero, Elysian, Vaeridion, EAG e Aero Technologies), consolidando o pipeline reprodutível para o modelo inicial de predição de sobrevivência.",
+        tags: ["Python", "Google Colab", "Pandas", "Análise de Dados", "Estrutura de Capital", "Predição"],
         colabUrl: "https://colab.research.google.com/drive/1DcwdmD_QtKFG8XbLQJWq6ktr2FjFY9Xn#scrollTo=99e9db7d",
         repoUrl: "https://github.com/phfc04"
       },
@@ -726,11 +868,11 @@
         badge: "2º Lugar • SancaThon 2026",
         category: "Hackathons",
         title: "Triagem — Aratiri (SancaThon 2026 • 2º Lugar)",
-        summary: "Solução de diagnóstico inteligente para gerir, proteger e reaproveitar equipamentos de TI ('Antes de descartar, revele o valor'), premiada em 2º lugar no SancaThon 2026. Atuei na apresentação do pitch junto ao desenvolvimento colaborativo da equipe.",
-        objective: "Reduzir o tempo e o custo operacional da triagem de computadores e servidores, avaliando saúde de hardware e valor residual para apoiar decisões entre reusar, revender ou reciclar com segurança de dados.",
-        architecture: "Fluxo em 4 etapas: identificação do equipamento, diagnóstico automatizado (CPU, memória, discos e SMART), painel de saúde, preços e veredito (Inventário, Saúde e Veredito) e decisão de destino, acompanhado de simulação de pacotes B2B e plano de evolução em 3 fases (Triagem SaaS, Marketplace B2B e Manutenção & Serviços).",
-        resultados: "Conquista do 2º lugar no SancaThon 2026; medição de ~33 s por máquina no protótipo, comparativo de tempo e custo de mão de obra evitado frente à licença base (R$ 20,00/máquina) e definição de piloto inicial de 30 dias com 10–20 máquinas.",
-        tags: ["Hackathon • 2º Lugar", "Pitch", "Diagnóstico de TI", "Dashboard", "Modelo de Negócio"],
+        summary: "Solução de diagnóstico inteligente para gerir, proteger e reaproveitar equipamentos de TI ('Antes de descartar, revele o valor'), conquistando o 2º lugar no SancaThon 2026. Fui responsável pela apresentação do pitch e participei colaborativamente com toda a equipe na confecção do projeto.",
+        objective: "Reduzir tempo e custo operacional na triagem de computadores e servidores, avaliando o estado de vida de componentes e o valor residual para apoiar decisões entre reusar, revender ou reciclar com segurança de dados.",
+        architecture: "Fluxo automatizado em 4 etapas: identificação da máquina (pendrive ou boot em rede previsto), diagnóstico de CPU, memória, discos e SMART, painel de saúde, preços e veredito (Inventário, Saúde e Veredito) e decisão de destino, aliado a pacotes B2B (Básico até 50, Premium até 250, Business até 1.000 e Enterprise) e roadmap em 3 fases (Triagem SaaS, Marketplace B2B e Manutenção & Serviços).",
+        resultados: "Premiação em 2º lugar no SancaThon 2026; diagnóstico medido em ~33 s por máquina no protótipo físico (vs. 11,5 a 22,4 min no processo manual), análise de custo de mão de obra evitado frente à licença base (R$ 20,00/máquina) e proposta de piloto de 30 dias com 10 a 20 computadores.",
+        tags: ["2º Lugar • SancaThon 2026", "Pitch", "Dashboard de TI", "Diagnóstico SMART", "Modelo de Negócio"],
         repoUrl: "https://github.com/Patrovskihere/triagem-SancaThon/tree/main/site"
       },
       {
@@ -740,11 +882,11 @@
         badge: "Potência & Energia",
         category: "Potência & Energia",
         title: "Análise de Transformação Trifásica em Delta Aberto (V-V)",
-        summary: "Estudo do comportamento de sistemas trifásicos operados com dois transformadores em ligação Delta Aberto (V-V) e topologia Estrela-Triângulo Aberto, incluindo limites de potência ativa e distribuição de potência reativa.",
-        objective: "Avaliar a capacidade de fornecimento de potência ativa, as limitações percentuais frente a um banco trifásico completo e o comportamento das potências reativas em ligações abertas.",
-        architecture: "Modelagem fasorial e equacionamento de potência ativa e potências reativas opostas entre os dois transformadores, além da análise de entrada bifásica com saída trifásica e necessidade de aterramento do neutro.",
-        resultados: "Quantificação da capacidade ativa limitada a 57,7% do banco trifásico completo (três transformadores) e a 86,6% da soma nominal dos dois transformadores em operação.",
-        tags: ["Sistemas de Potência", "Transformadores Trifásicos", "Delta Aberto (V-V)", "Análise Fasorial"],
+        summary: "Estudo analítico de sistemas trifásicos operados com dois transformadores em ligação Delta Aberto (V-V) e topologia Estrela-Triângulo Aberto, avaliando limites de potência ativa e distribuição de potência reativa.",
+        objective: "Investigar a capacidade de fornecimento de potência ativa, as restrições percentuais frente a um banco trifásico completo e o comportamento das potências reativas e correntes de neutro em ligações abertas.",
+        architecture: "Modelagem fasorial e equacionamento da potência ativa (P = √3 · Vφ · Iφ) e da distribuição oposta de potência reativa entre os dois transformadores (QT1 e QT2), além da análise da variante entrada bifásica com saída trifásica e aterramento obrigatório do neutro.",
+        resultados: "Quantificação da capacidade ativa em 57,7% do banco trifásico completo (três transformadores) e 86,6% da capacidade combinada dos dois transformadores em operação.",
+        tags: ["Sistemas de Potência", "Transformadores", "Delta Aberto (V-V)", "Análise Fasorial"],
         repoUrl: "https://github.com/phfc04"
       },
       {
@@ -754,10 +896,10 @@
         badge: "Sistemas Embarcados",
         category: "Sistemas Embarcados",
         title: "Modelagem RTL e Verificação em SystemVerilog",
-        summary: "Estudo e implementação de modelos de hardware sintetizáveis e ambientes de verificação em SystemVerilog, abrangendo máquinas de estados, decodificação de instruções, bancos de registradores e interfaces.",
-        objective: "Estruturar descrições RTL claras e verificáveis, evitando ambiguidades de simulação e síntese em blocos digitais sequenciais e combinacionais.",
-        architecture: "Uso de blocos procedurais específicos (always_comb, always_ff, always_latch), interfaces com modports, tasks e testbenches modulares para validação de barramentos, controle e cálculo de HEC.",
-        resultados: "Consolidação de práticas de projeto digital orientadas à síntese de hardware e verificação repetível em nível de transação e sinal.",
+        summary: "Desenvolvimento e estudo de hardware sintetizável e ambientes de verificação em SystemVerilog, abrangendo máquinas de estados, decodificação de instruções, bancos de registradores e interfaces.",
+        objective: "Construir descrições RTL modulares e livres de ambiguidades entre simulação e síntese para blocos combinacionais e sequenciais.",
+        architecture: "Aplicação de blocos procedurais específicos (always_comb, always_ff, always_latch), interfaces com modports, tasks e testbenches estruturados para verificação de barramentos, controle e cálculo de HEC.",
+        resultados: "Consolidação de fluxo de projeto digital orientado à síntese em hardware e verificação repetível em nível de sinal e transação.",
         tags: ["SystemVerilog", "RTL", "Hardware Digital", "Verificação", "FSM"],
         repoUrl: "https://github.com/phfc04"
       },
@@ -768,10 +910,10 @@
         badge: "Automação & Software",
         category: "Automação & Software",
         title: "Lógica Digital para Monitoramento de Voo e Controle Sequencial",
-        summary: "Projeto de circuitos combinacionais e sequenciais aplicados ao monitoramento de condições de pouso, controle lógico de válvulas de tanque, conversores A/D de aproximação sucessiva e contadores síncronos.",
-        objective: "Sintetizar expressões booleanas e circuitos sequenciais minimizados para sistemas de sinalização, controle de processos e conversão de sinais.",
-        architecture: "Tabelas da verdade, mapas de Karnaugh, lógica de válvulas de entrada/saída a partir de sensores de nível e comandos, arquitetura de aproximação sucessiva e síntese de contador síncrono módulo 6 com flip-flops JK.",
-        resultados: "Resolução estruturada de sistemas de alerta (LED e alarme sonoro por altitude, trem de pouso e flaps) e excitação de flip-flops JK com redução de portas lógicas.",
+        summary: "Síntese de circuitos combinacionais e sequenciais para monitoramento funcional de pouso de aeronaves, controle lógico de válvulas de tanque, conversores A/D de aproximação sucessiva e contadores síncronos.",
+        objective: "Minimizar expressões booleanas e sintetizar circuitos sequenciais eficientes para sistemas de alerta, automação discreta e conversão de sinais.",
+        architecture: "Tabelas da verdade, mapas de Karnaugh com condições don't care, lógica de controle de válvulas de entrada e saída por sensores de nível e comandos, arquitetura de aproximação sucessiva e contador síncrono módulo 6 com flip-flops JK.",
+        resultados: "Equacionamento otimizado de alertas de cabine (LED e alarme sonoro por altitude, trem de pouso e flaps) e redução do número de portas lógicas na excitação dos flip-flops JK.",
         tags: ["Lógica Digital", "Mapas de Karnaugh", "Flip-Flops JK", "Conversor A/D", "Controle"],
         repoUrl: "https://github.com/phfc04"
       }
@@ -802,10 +944,10 @@
         const badgeClass = proj.badgeType === "red" ? "badge-red" : "badge-green";
         const num = String(idx + 1).padStart(2, "0");
 
-        const colabBtnHtml = proj.colabUrl
+        const extBtnHtml = proj.colabUrl
           ? `<a href="${proj.colabUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Abrir Colab &rarr;</a>`
           : proj.repoUrl
-          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Ver link &rarr;</a>`
+          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Ver repositório &rarr;</a>`
           : "";
 
         card.innerHTML = `
@@ -823,7 +965,7 @@
             </div>
             <div class="card-footer">
               <button type="button" class="link-action" data-open-id="${proj.id}">Ver detalhes &rarr;</button>
-              ${colabBtnHtml}
+              ${extBtnHtml}
             </div>
           </div>
         `;
