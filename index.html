@@ -594,7 +594,7 @@
         arquitetura: "Pipeline estruturado em notebooks no Google Colab com tratamento e filtragem de séries temporais (NumPy, SciPy e Pandas), simulação numérica de modelos físicos e geração automatizada de visualizações técnicas (Matplotlib).",
         resultados: "Consolidação de ambiente analítico reprodutível em nuvem com validação estatística dos modelos propostos e documentação completa dos experimentos em notebook.",
         stack: ["Python", "Google Colab", "NumPy / SciPy", "Pandas", "Matplotlib", "Processamento de Sinais"],
-        colabUrl: "https://colab.research.google.com/", // <-- SUBSTITUA PELO LINK DO SEU NOTEBOOK NO COLAB
+        colabUrl: "https://colab.research.google.com/drive/1DcwdmD_QtKFG8XbLQJWq6ktr2FjFY9Xn#scrollTo=99e9db7d",
         repoUrl: "https://github.com/phfc04",
         docUrl: ""
       },
@@ -714,10 +714,10 @@
              </span>`;
 
         const colabQuickBadge = projeto.colabUrl
-          ? `<span class="inline-flex items-center gap-1 text-xs font-mono text-gray-600 bg-gelo px-2.5 py-1 rounded-md border border-hairline">
-               <i data-lucide="file-code-2" class="w-3.5 h-3.5 text-carmesim"></i>
-               <span>Google Colab</span>
-             </span>`
+          ? `<a href="${projeto.colabUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-carmesim-soft border border-carmesim/25 text-carmesim hover:bg-carmesim hover:text-white font-mono text-xs font-semibold transition-colors">
+               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+               <span>Abrir Colab</span>
+             </a>`
           : '';
 
         card.innerHTML = `
