@@ -62,7 +62,6 @@
       padding: 0 24px;
     }
 
-    /* Assinatura superior: 3 listras finas verdes + detalhe em V vermelho */
     .top-stripes {
       display: flex;
       flex-direction: column;
@@ -93,7 +92,6 @@
       border-top: 9px solid var(--red);
     }
 
-    /* Cabeçalho */
     header {
       border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.96);
@@ -160,7 +158,6 @@
       color: var(--green);
     }
 
-    /* Hero */
     .hero {
       padding: 68px 0 42px;
     }
@@ -244,7 +241,6 @@
       color: var(--green);
     }
 
-    /* Faixa bicolor em halftone (verde -> vermelho) + emblema circular PHFC */
     .halftone-divider {
       position: relative;
       height: 76px;
@@ -302,7 +298,6 @@
       color: var(--red);
     }
 
-    /* Seções */
     section {
       padding: 20px 0 60px;
     }
@@ -330,7 +325,6 @@
       color: var(--text-muted);
     }
 
-    /* Sobre Mim */
     .about-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -351,7 +345,6 @@
       font-weight: 600;
     }
 
-    /* Filtros */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -381,7 +374,6 @@
       color: #ffffff;
     }
 
-    /* Grid de Projetos */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -509,6 +501,13 @@
       border-top: 1px solid var(--border);
     }
 
+    .card-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .link-action {
       font-size: 0.87rem;
       font-weight: 600;
@@ -523,20 +522,28 @@
     }
 
     .ext-link {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--red);
+      color: var(--green);
       padding: 5px 10px;
       border-radius: 6px;
-      background: var(--red-soft);
+      background: var(--green-soft);
       transition: background 0.16s ease;
     }
 
     .ext-link:hover {
+      background: rgba(11, 59, 36, 0.16);
+    }
+
+    .ext-link--demo {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .ext-link--demo:hover {
       background: rgba(217, 30, 42, 0.16);
     }
 
-    /* Contato */
     .contact-box {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -570,7 +577,6 @@
       gap: 12px;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -801,7 +807,6 @@
     </div>
   </footer>
 
-  <!-- Modal de Detalhes -->
   <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -873,7 +878,8 @@
         architecture: "Fluxo automatizado em 4 etapas: identificação da máquina (pendrive ou boot em rede previsto), diagnóstico de CPU, memória, discos e SMART, painel de saúde, preços e veredito (Inventário, Saúde e Veredito) e decisão de destino, aliado a pacotes B2B (Básico até 50, Premium até 250, Business até 1.000 e Enterprise) e roadmap em 3 fases (Triagem SaaS, Marketplace B2B e Manutenção & Serviços).",
         resultados: "Premiação em 2º lugar no SancaThon 2026; diagnóstico medido em ~33 s por máquina no protótipo físico (vs. 11,5 a 22,4 min no processo manual), análise de custo de mão de obra evitado frente à licença base (R$ 20,00/máquina) e proposta de piloto de 30 dias com 10 a 20 computadores.",
         tags: ["2º Lugar • SancaThon 2026", "Pitch", "Dashboard de TI", "Diagnóstico SMART", "Modelo de Negócio"],
-        repoUrl: "https://github.com/Patrovskihere/triagem-SancaThon/tree/main/site"
+        repoUrl: "https://github.com/phfc04/aratiri",
+        demoUrl: "https://phfc04.github.io/sitearatiri/"
       },
       {
         id: "delta-aberto-vv",
@@ -944,11 +950,22 @@
         const badgeClass = proj.badgeType === "red" ? "badge-red" : "badge-green";
         const num = String(idx + 1).padStart(2, "0");
 
-        const extBtnHtml = proj.colabUrl
-          ? `<a href="${proj.colabUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Abrir Colab &rarr;</a>`
-          : proj.repoUrl
-          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Ver repositório &rarr;</a>`
-          : "";
+        const actionLinks = [];
+        if (proj.colabUrl) {
+          actionLinks.push(
+            `<a href="${proj.colabUrl}" target="_blank" rel="noopener noreferrer" class="ext-link ext-link--demo">Abrir Colab &rarr;</a>`
+          );
+        }
+        if (proj.repoUrl) {
+          actionLinks.push(
+            `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Ver repositório &rarr;</a>`
+          );
+        }
+        if (proj.demoUrl) {
+          actionLinks.push(
+            `<a href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link ext-link--demo">Abrir site &rarr;</a>`
+          );
+        }
 
         card.innerHTML = `
           <div>
@@ -965,7 +982,7 @@
             </div>
             <div class="card-footer">
               <button type="button" class="link-action" data-open-id="${proj.id}">Ver detalhes &rarr;</button>
-              ${extBtnHtml}
+              <div class="card-actions-right">${actionLinks.join("")}</div>
             </div>
           </div>
         `;
@@ -1019,8 +1036,17 @@
         r.target = "_blank";
         r.rel = "noopener noreferrer";
         r.className = "btn btn-secondary";
-        r.textContent = "Ver no GitHub";
+        r.textContent = "Ver repositório";
         linksContainer.appendChild(r);
+      }
+      if (proj.demoUrl) {
+        const d = document.createElement("a");
+        d.href = proj.demoUrl;
+        d.target = "_blank";
+        d.rel = "noopener noreferrer";
+        d.className = "btn btn-primary";
+        d.textContent = "Abrir site";
+        linksContainer.appendChild(d);
       }
 
       modalBackdrop.classList.add("open");
