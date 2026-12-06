@@ -56,6 +56,16 @@
       cursor: pointer;
     }
 
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -145,7 +155,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 0.92rem;
       color: var(--text-muted);
     }
@@ -311,6 +321,17 @@
       margin-bottom: 24px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
     }
 
     .section-title {
@@ -544,6 +565,106 @@
       background: rgba(217, 30, 42, 0.16);
     }
 
+    /* Seção dedicada: Controle de Servomotor (SEL0359) */
+    .servo-banner {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .servo-banner strong {
+      color: var(--text);
+    }
+
+    .servo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .servo-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .servo-step-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .servo-step-code--red {
+      color: var(--red);
+    }
+
+    .servo-step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .servo-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .servo-table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .servo-table-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .servo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .servo-table th {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--green);
+    }
+
+    .servo-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #f2f2f2;
+      color: var(--text-muted);
+    }
+
+    .servo-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .servo-table td:first-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+
     .contact-box {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -665,6 +786,12 @@
       border-top: 1px solid var(--border);
     }
 
+    @media (max-width: 820px) {
+      .servo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 760px) {
       .projects-grid {
         grid-template-columns: 1fr;
@@ -707,6 +834,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
+        <a href="#servomotor-sel0359">Servomotor</a>
         <a href="#contato">Contato</a>
         <a href="https://github.com/phfc04" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -780,6 +908,90 @@
         </div>
 
         <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="servomotor-sel0359">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">SEL0359 • Laboratório de Controle Digital • EESC-USP</span>
+            <h2 class="section-title">Resultados &amp; Arquitetura — Controle de Servomotor</h2>
+            <p class="section-sub">Malha fechada em tempo discreto (Ts = 10 ms) com ESP32 DevKit v1 e MATLAB.</p>
+          </div>
+          <span class="badge badge-green">0° a 180° • Ponte H + Potenciômetro</span>
+        </div>
+
+        <div class="servo-banner">
+          Controle de posição angular (<strong>0° a 180°</strong>) em um protótipo de servomotor DC com realimentação por
+          potenciômetro linear de <strong>50 kΩ</strong> (pino <strong>D34</strong>, 3,3 V), ponte H mini L298N alimentada em
+          <strong>+5 V</strong> (≥ 500 mA, pinos <strong>18</strong> e <strong>19</strong>) e comunicação serial a 115200 baud entre
+          <strong>ESP32 DevKit v1</strong> e <strong>MATLAB</strong> com período de amostragem <strong>Ts = 10 ms</strong>.
+        </div>
+
+        <div class="servo-grid">
+          <div class="servo-step">
+            <div class="servo-step-code">01 • CALIBRAÇÃO &amp; RUÍDO</div>
+            <h3>Sensor &amp; Dead-Zone</h3>
+            <p>
+              Calibração em 0°, 90° e 180° (<code>valMin</code>, <code>valMed</code>, <code>valMax</code>), amostragem de ruído
+              por 50 s (histograma e curva gaussiana) e mapeamento de zona morta (+) e (-).
+            </p>
+          </div>
+
+          <div class="servo-step">
+            <div class="servo-step-code">02 • IDENTIFICAÇÃO PRBS</div>
+            <h3>Modelo &amp; Sintonia PD</h3>
+            <p>
+              Excitação PRBS (<code>Ts_prbs = 50 ms</code>, duty ±200), identificação empírica em MATLAB (<code>tfest</code> /
+              <code>lsim</code>) e projeto PD visando <strong>Mp ≤ 5%</strong> e <strong>ts ≤ 0,3 s</strong>.
+            </p>
+          </div>
+
+          <div class="servo-step">
+            <div class="servo-step-code servo-step-code--red">03 • SEGUIMENTO &amp; DISTÚRBIOS</div>
+            <h3>Setpoints &amp; Estabilidade</h3>
+            <p>
+              Testes de seguimento (90° ± 30°, ± 10°, ± 5° e ± 1°), trajetória por patamares (90° → 150° → 30° → 120° → 60° → 90°
+              até 30 s) e análise de rejeição a distúrbios.
+            </p>
+          </div>
+        </div>
+
+        <div class="servo-table-card">
+          <h3>Resumo de Parâmetros e Resultados Experimentais (SEL0359)</h3>
+          <table class="servo-table">
+            <thead>
+              <tr>
+                <th>Etapa / Variável</th>
+                <th>Parâmetro / Critério</th>
+                <th>Resultado Obtido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ruído do Sensor &amp; Calibração</td>
+                <td>Ts = 10 ms • Janela de 50 s</td>
+                <td>Média e desvio gaussiano obtidos a preencher</td>
+              </tr>
+              <tr>
+                <td>Zona Morta (Dead-Zone)</td>
+                <td>Polaridades (+) e (-) via PWM</td>
+                <td>Limiares e compensação aplicados a preencher</td>
+              </tr>
+              <tr>
+                <td>Controlador PD Digital</td>
+                <td>Metas: Mp ≤ 5% e ts ≤ 0,3 s</td>
+                <td>Ganhos Kp, Kd, Mp e ts medidos a preencher</td>
+              </tr>
+              <tr>
+                <td>Setpoints &amp; Rejeição a Distúrbios</td>
+                <td>Faixas até ±1°, patamares e distúrbio</td>
+                <td>Desempenho de rastreamento e recuperação a preencher</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -880,6 +1092,20 @@
         tags: ["2º Lugar • SancaThon 2026", "Pitch", "Dashboard de TI", "Diagnóstico SMART", "Modelo de Negócio"],
         repoUrl: "https://github.com/phfc04/aratiri",
         demoUrl: "https://phfc04.github.io/sitearatiri/"
+      },
+      {
+        id: "sel0359-servomotor",
+        featured: false,
+        badgeType: "green",
+        badge: "SEL0359 • Controle Digital",
+        category: "Sistemas Embarcados",
+        title: "Controle Digital de Posição de Servomotor (ESP32 + MATLAB)",
+        summary: "Malha fechada em tempo discreto (Ts = 10 ms) para controle angular (0° a 180°) de motor DC com potenciômetro de 50 kΩ, ponte H e ESP32 DevKit v1, integrando calibração, identificação PRBS, sintonia PD e compensação de dead-zone.",
+        objective: "Modelar, identificar e controlar a posição angular de um servomotor DC em tempo discreto com ESP32 e MATLAB, avaliando seguimento de setpoint e rejeição a distúrbios.",
+        architecture: "Aquisição e calibração (0°, 90°, 180°) via ADC no pino D34, excitação PRBS (Ts_prbs = 50 ms) para identificação de modelo em MATLAB, controle PD digital com compensação de dead-zone e telemetria serial a 115200 baud, complementado por simulações em espaço de estados (LQR e observador).",
+        resultados: "Pipeline completo de calibração, aquisição de ruído do sensor (50 s), identificação PRBS, sintonia PD (requisitos de projeto Mp ≤ 5% e ts ≤ 0,3 s), seguimento de setpoints e ensaios de rejeição a distúrbios em SEL0359 (EESC-USP).",
+        tags: ["ESP32", "MATLAB", "Controle Digital", "PD", "PRBS", "Ts = 10 ms"],
+        repoUrl: "https://github.com/phfc04"
       },
       {
         id: "delta-aberto-vv",
