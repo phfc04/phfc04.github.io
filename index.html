@@ -323,6 +323,13 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .section-head-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .section-eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
@@ -565,7 +572,6 @@
       background: rgba(217, 30, 42, 0.16);
     }
 
-    /* Seção dedicada: Controle de Servomotor (SEL0359) */
     .servo-banner {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -919,7 +925,10 @@
             <h2 class="section-title">Resultados &amp; Arquitetura — Controle de Servomotor</h2>
             <p class="section-sub">Malha fechada em tempo discreto (Ts = 10 ms) com ESP32 DevKit v1 e MATLAB.</p>
           </div>
-          <span class="badge badge-green">0° a 180° • Ponte H + Potenciômetro</span>
+          <div class="section-head-actions">
+            <span class="badge badge-green">0° a 180° • Ponte H + Potenciômetro</span>
+            <a href="https://github.com/phfc04/ServoMotor/tree/main" target="_blank" rel="noopener noreferrer" class="ext-link">Ver repositório &rarr;</a>
+          </div>
         </div>
 
         <div class="servo-banner">
@@ -1105,7 +1114,7 @@
         architecture: "Aquisição e calibração (0°, 90°, 180°) via ADC no pino D34, excitação PRBS (Ts_prbs = 50 ms) para identificação de modelo em MATLAB, controle PD digital com compensação de dead-zone e telemetria serial a 115200 baud, complementado por simulações em espaço de estados (LQR e observador).",
         resultados: "Pipeline completo de calibração, aquisição de ruído do sensor (50 s), identificação PRBS, sintonia PD (requisitos de projeto Mp ≤ 5% e ts ≤ 0,3 s), seguimento de setpoints e ensaios de rejeição a distúrbios em SEL0359 (EESC-USP).",
         tags: ["ESP32", "MATLAB", "Controle Digital", "PD", "PRBS", "Ts = 10 ms"],
-        repoUrl: "https://github.com/phfc04"
+        repoUrl: "https://github.com/phfc04/ServoMotor/tree/main"
       },
       {
         id: "delta-aberto-vv",
