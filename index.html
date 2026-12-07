@@ -406,6 +406,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
+      min-height: 40px;
     }
 
     .project-card {
@@ -1071,6 +1072,8 @@
   </div>
 
   <script>
+    // Adicione projetos aqui à medida que você for criando as seções reais de cada aba.
+    // Enquanto uma aba não tiver itens cadastrados, ela fica vazia ao ser clicada.
     const projetosData = [
       {
         id: "ic-aam-capital",
@@ -1101,62 +1104,6 @@
         tags: ["2º Lugar • SancaThon 2026", "Pitch", "Dashboard de TI", "Diagnóstico SMART", "Modelo de Negócio"],
         repoUrl: "https://github.com/phfc04/aratiri",
         demoUrl: "https://phfc04.github.io/sitearatiri/"
-      },
-      {
-        id: "sel0359-servomotor",
-        featured: false,
-        badgeType: "green",
-        badge: "SEL0359 • Controle Digital",
-        category: "Sistemas Embarcados",
-        title: "Controle Digital de Posição de Servomotor (ESP32 + MATLAB)",
-        summary: "Malha fechada em tempo discreto (Ts = 10 ms) para controle angular (0° a 180°) de motor DC com potenciômetro de 50 kΩ, ponte H e ESP32 DevKit v1, integrando calibração, identificação PRBS, sintonia PD e compensação de dead-zone.",
-        objective: "Modelar, identificar e controlar a posição angular de um servomotor DC em tempo discreto com ESP32 e MATLAB, avaliando seguimento de setpoint e rejeição a distúrbios.",
-        architecture: "Aquisição e calibração (0°, 90°, 180°) via ADC no pino D34, excitação PRBS (Ts_prbs = 50 ms) para identificação de modelo em MATLAB, controle PD digital com compensação de dead-zone e telemetria serial a 115200 baud, complementado por simulações em espaço de estados (LQR e observador).",
-        resultados: "Pipeline completo de calibração, aquisição de ruído do sensor (50 s), identificação PRBS, sintonia PD (requisitos de projeto Mp ≤ 5% e ts ≤ 0,3 s), seguimento de setpoints e ensaios de rejeição a distúrbios em SEL0359 (EESC-USP).",
-        tags: ["ESP32", "MATLAB", "Controle Digital", "PD", "PRBS", "Ts = 10 ms"],
-        repoUrl: "https://github.com/phfc04/ServoMotor/tree/main"
-      },
-      {
-        id: "delta-aberto-vv",
-        featured: false,
-        badgeType: "green",
-        badge: "Potência & Energia",
-        category: "Potência & Energia",
-        title: "Análise de Transformação Trifásica em Delta Aberto (V-V)",
-        summary: "Estudo analítico de sistemas trifásicos operados com dois transformadores em ligação Delta Aberto (V-V) e topologia Estrela-Triângulo Aberto, avaliando limites de potência ativa e distribuição de potência reativa.",
-        objective: "Investigar a capacidade de fornecimento de potência ativa, as restrições percentuais frente a um banco trifásico completo e o comportamento das potências reativas e correntes de neutro em ligações abertas.",
-        architecture: "Modelagem fasorial e equacionamento da potência ativa (P = √3 · Vφ · Iφ) e da distribuição oposta de potência reativa entre os dois transformadores (QT1 e QT2), além da análise da variante entrada bifásica com saída trifásica e aterramento obrigatório do neutro.",
-        resultados: "Quantificação da capacidade ativa em 57,7% do banco trifásico completo (três transformadores) e 86,6% da capacidade combinada dos dois transformadores em operação.",
-        tags: ["Sistemas de Potência", "Transformadores", "Delta Aberto (V-V)", "Análise Fasorial"],
-        repoUrl: "https://github.com/phfc04"
-      },
-      {
-        id: "systemverilog-rtl",
-        featured: false,
-        badgeType: "green",
-        badge: "Sistemas Embarcados",
-        category: "Sistemas Embarcados",
-        title: "Modelagem RTL e Verificação em SystemVerilog",
-        summary: "Desenvolvimento e estudo de hardware sintetizável e ambientes de verificação em SystemVerilog, abrangendo máquinas de estados, decodificação de instruções, bancos de registradores e interfaces.",
-        objective: "Construir descrições RTL modulares e livres de ambiguidades entre simulação e síntese para blocos combinacionais e sequenciais.",
-        architecture: "Aplicação de blocos procedurais específicos (always_comb, always_ff, always_latch), interfaces com modports, tasks e testbenches estruturados para verificação de barramentos, controle e cálculo de HEC.",
-        resultados: "Consolidação de fluxo de projeto digital orientado à síntese em hardware e verificação repetível em nível de sinal e transação.",
-        tags: ["SystemVerilog", "RTL", "Hardware Digital", "Verificação", "FSM"],
-        repoUrl: "https://github.com/phfc04"
-      },
-      {
-        id: "sistemas-digitais-monitoramento",
-        featured: false,
-        badgeType: "green",
-        badge: "Automação & Software",
-        category: "Automação & Software",
-        title: "Lógica Digital para Monitoramento de Voo e Controle Sequencial",
-        summary: "Síntese de circuitos combinacionais e sequenciais para monitoramento funcional de pouso de aeronaves, controle lógico de válvulas de tanque, conversores A/D de aproximação sucessiva e contadores síncronos.",
-        objective: "Minimizar expressões booleanas e sintetizar circuitos sequenciais eficientes para sistemas de alerta, automação discreta e conversão de sinais.",
-        architecture: "Tabelas da verdade, mapas de Karnaugh com condições don't care, lógica de controle de válvulas de entrada e saída por sensores de nível e comandos, arquitetura de aproximação sucessiva e contador síncrono módulo 6 com flip-flops JK.",
-        resultados: "Equacionamento otimizado de alertas de cabine (LED e alarme sonoro por altitude, trem de pouso e flaps) e redução do número de portas lógicas na excitação dos flip-flops JK.",
-        tags: ["Lógica Digital", "Mapas de Karnaugh", "Flip-Flops JK", "Conversor A/D", "Controle"],
-        repoUrl: "https://github.com/phfc04"
       }
     ];
 
@@ -1178,6 +1125,10 @@
     function renderProjects() {
       const list = getFilteredProjects();
       gridEl.innerHTML = "";
+
+      if (!list.length) {
+        return;
+      }
 
       list.forEach((proj, idx) => {
         const card = document.createElement("article");
