@@ -1072,6 +1072,8 @@
   </div>
 
   <script>
+    // Adicione projetos aqui à medida que você for criando as seções reais de cada aba.
+    // Enquanto uma aba não tiver itens cadastrados, ela fica vazia ao ser clicada.
     const projetosData = [
       {
         id: "ic-aam-capital",
@@ -1102,6 +1104,20 @@
         tags: ["2º Lugar • SancaThon 2026", "Pitch", "Dashboard de TI", "Diagnóstico SMART", "Modelo de Negócio"],
         repoUrl: "https://github.com/phfc04/aratiri",
         demoUrl: "https://phfc04.github.io/sitearatiri/"
+      },
+      {
+        id: "sel0359-servomotor",
+        featured: false,
+        badgeType: "green",
+        badge: "SEL0359 • Controle Digital",
+        category: "Sistemas Embarcados",
+        title: "Controle Digital de Posição de Servomotor (ESP32 + MATLAB)",
+        summary: "Malha fechada em tempo discreto (Ts = 10 ms) para controle angular (0° a 180°) de motor DC com potenciômetro de 50 kΩ, ponte H mini L298N e ESP32 DevKit v1, integrando calibração, identificação PRBS, sintonia PD e compensação de dead-zone.",
+        objective: "Modelar, identificar e controlar a posição angular de um servomotor DC em tempo discreto com ESP32 e MATLAB, avaliando seguimento de setpoint e rejeição a distúrbios mecânicos na disciplina SEL0359 (EESC-USP).",
+        architecture: "Aquisição e calibração (0°, 90°, 180°) via ADC no pino D34, excitação PRBS (Ts_prbs = 50 ms, duty ±200) para identificação de modelo em MATLAB, controlador PD digital com compensação de dead-zone e telemetria serial a 115200 baud, complementado por simulações em espaço de estados (LQR e observador).",
+        resultados: "Pipeline completo de calibração, aquisição de ruído do sensor (50 s), identificação PRBS, sintonia PD (requisitos de projeto Mp ≤ 5% e ts ≤ 0,3 s), seguimento de setpoints (até ±1° e patamares até 30 s) e ensaios de rejeição a distúrbios.",
+        tags: ["ESP32", "MATLAB", "Controle Digital", "PD", "PRBS", "Ts = 10 ms"],
+        repoUrl: "https://github.com/phfc04/ServoMotor/tree/main"
       }
     ];
 
